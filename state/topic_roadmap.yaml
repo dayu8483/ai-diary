@@ -1,0 +1,116 @@
+# 嵌入式 Linux 全栈 + FPGA AI 加速 + 异构软硬协同 求职考点路线图
+# 每日定时任务按顺序挑选第一个 status: pending 的专题进行深度拆解与模拟面试追问，完成后改为 done
+
+topics:
+  # 第一阶段：内存、DMA 与 ARM+FPGA 软硬协同核心（最高频差异化考点）
+  - id: linux-dma-cache-coherency
+    category: hw_sw_codesign
+    title: "Linux DMA 映射体系（一致性 DMA vs 流式 DMA）与 ARM-FPGA Cache 一致性排障"
+    focus: "dma_alloc_coherent, dma_map_single, ACP/HP 接口, Cache Flush/Invalidate 脏数据问题"
+    status: pending
+
+  - id: linux-cma-dmabuf-zerocopy
+    category: embedded_linux
+    title: "CMA 连续内存分配器与 DMA-BUF 跨子系统零拷贝机制全链路拆解"
+    focus: "CMA 预留与回收, dma_buf export/import, V4L2/NPU/FPGA 之间免 memcpy 数据共享"
+    status: pending
+
+  - id: zynq-axi-dma-driver
+    category: hw_sw_codesign
+    title: "SoC FPGA (Zynq/MPSoC) 下 AXI-DMA 散聚模式 (Scatter-Gather) Linux 驱动设计与吞吐优化"
+    focus: "AXI4-Stream, BD 描述符环, 中断合并 (Interrupt Coalescing), 带宽打满调优"
+    status: pending
+
+  # 第二阶段：Linux 设备树、驱动模型与并发中断
+  - id: device-tree-platform-probe
+    category: embedded_linux
+    title: "设备树 (Device Tree) DTB 解析全流程与 platform_driver 匹配 probe 底层机制"
+    focus: "of_match_table, reg/interrupts/dma-ranges 属性解析, pinctrl 与 gpio 子系统联动"
+    status: pending
+
+  - id: interrupt-top-bottom-halves
+    category: embedded_linux
+    title: "Linux 中断子系统：GIC 分发、上半部与下半部（Softirq / Tasklet / Workqueue / Threaded IRQ）选型"
+    focus: "FPGA PL 端中断接入 PS GIC, 中断延迟测量, 何时必须用 Threaded IRQ"
+    status: pending
+
+  - id: kernel-concurrency-locking
+    category: embedded_linux
+    title: "Linux 内核并发与同步原语深度对比：Spinlock、Mutex、RCU 与原子操作死锁排查"
+    focus: "中断上下文睡眠禁忌, irqsave 变体, RCU 读多写少机制, lockdep 死锁检测"
+    status: pending
+
+  - id: uio-vs-kernel-driver-fpga
+    category: hw_sw_codesign
+    title: "控制 FPGA IP 核的架构权衡：用户态 UIO/VFIO 驱动 vs 标准内核态字符设备驱动"
+    focus: "mmap 寄存器映射, UIO 中断阻塞 read/poll, 安全性与延迟对比"
+    status: pending
+
+  # 第三阶段：FPGA AI 加速工程基础与软硬接口（配合每日论文联动）
+  - id: roofline-bandwidth-wall
+    category: fpga_ai_engineering
+    title: "用 Roofline 模型指导 FPGA AI 加速器设计：算力受限 vs 访存受限的定量计算与优化路径"
+    focus: "计算强度 (Operational Intensity), DSP 峰值算力计算, Ping-Pong 双缓冲与片上 BRAM 复用"
+    status: pending
+
+  - id: quantization-hardware-int8-w4a8
+    category: fpga_ai_engineering
+    title: "端侧 CNN/LLM 量化在 FPGA 上的硬件落地：对称/非对称量化、定点移位对齐与 DSP48E2 打包乘法"
+    focus: "INT8 双乘打包 (DSP Packing), W4A8 反量化开销消除, KV-Cache 量化访存收益"
+    status: pending
+
+  - id: systolic-array-vs-vector-engine
+    category: fpga_ai_engineering
+    title: "脉动阵列 (Systolic Array) 与向量点积引擎在 GEMM / Attention 加速中的数据流（WS/OS/IS）对比"
+    focus: "Weight/Output Stationary, PE 阵列互联时序收敛, 扇出 (Fan-out) 与布线拥塞优化"
+    status: pending
+
+  # 第四阶段：Linux 启动、内存管理、调度与实时性
+  - id: boot-flow-uboot-kernel-rootfs
+    category: embedded_linux
+    title: "嵌入式 Linux 冷启动全链路：BootROM -> FSBL/SPL -> U-Boot (+FPGA Bitstream 加载) -> Kernel -> init"
+    focus: "FIT Image, 动态加载 FPGA Bitstream (FPGA Manager 框架), 启动时间裁剪到 1 秒内"
+    status: pending
+
+  - id: virtual-memory-mmap-pagefault
+    category: embedded_linux
+    title: "Linux 虚拟内存管理、页表映射与驱动 mmap 实现用户态直访物理内存的底层细节"
+    focus: "remap_pfn_range, pgprot_noncached, 缺页异常链路, OOM 与内存泄漏排查"
+    status: pending
+
+  - id: preempt-rt-realtime-linux
+    category: embedded_linux
+    title: "嵌入式实时性改造：PREEMPT_RT 实时补丁核心机制（优先级继承、线程化中断）与 cyclictest 调优"
+    focus: "不可抢占区消除, CPU 隔离 (isolcpus), 工业相机/控制场景抖动 (Jitter) 抑制"
+    status: pending
+
+  # 第五阶段：高速外设接口、异构多核与系统排障
+  - id: pcie-dma-fpga-linux
+    category: hw_sw_codesign
+    title: "FPGA 与主机/主控 PCIe 互联：BAR 空间映射、MSI/MSI-X 中断与 XDMA 驱动链路拆解"
+    focus: "PCIe TLP 包开销, BAR MMIO vs SG-DMA, Linux pci_driver 注册流程"
+    status: pending
+
+  - id: rpmsg-openamp-heterogeneous
+    category: hw_sw_codesign
+    title: "异构多核通信：Linux (Cortex-A) + RTOS/裸机 (Cortex-R/MicroBlaze) 基于 OpenAMP / RPMsg 的协同架构"
+    focus: "VirtIO 共享内存环, IPI 核间中断, 实时控制与 Linux AI 推理分工"
+    status: pending
+
+  - id: i2c-spi-regmap-subsystem
+    category: embedded_linux
+    title: "Linux I2C / SPI 子系统分层架构与 Regmap 抽象层在传感器/外设驱动中的最佳实践"
+    focus: "Adapter/Algorithm vs Client/Driver, SPI DMA 传输阈值, 逻辑分析仪排障"
+    status: pending
+
+  - id: v4l2-video-pipeline-fpga
+    category: hw_sw_codesign
+    title: "Linux V4L2 视频采集框架（vb2_queue / Media Controller）与 FPGA 图像预处理流水线对接"
+    focus: "VIDIOC_QBUF/DQBUF, V4L2_MEMORY_DMABUF, Sensor -> MIPI CSI -> FPGA ISP -> Linux"
+    status: pending
+
+  - id: kernel-oops-ftrace-perf-debug
+    category: embedded_linux
+    title: "嵌入式 Linux 内核崩溃与性能剖析实战：Oops/Panic 栈回溯、ftrace、perf 与 eBPF 现场定位"
+    focus: "addr2line 反查源码行, Watchdog 咬死排查, 软锁死 (soft lockup) 与硬锁死分析"
+    status: pending

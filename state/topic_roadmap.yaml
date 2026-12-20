@@ -7,7 +7,7 @@ topics:
     category: hw_sw_codesign
     title: "Linux DMA 映射体系（一致性 DMA vs 流式 DMA）与 ARM-FPGA Cache 一致性排障"
     focus: "dma_alloc_coherent, dma_map_single, ACP/HP 接口, Cache Flush/Invalidate 脏数据问题"
-    status: pending
+    status: done
 
   - id: linux-cma-dmabuf-zerocopy
     category: embedded_linux

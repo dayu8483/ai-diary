@@ -1,11 +1,32 @@
 {
   "stats": {
-    "total_days": 0,
-    "papers_count": 0,
-    "topics_count": 0,
-    "last_updated": null
+    "total_days": 1,
+    "papers_count": 1,
+    "topics_count": 1,
+    "last_updated": "2026-12-20"
   },
-  "used_arxiv_ids": [],
-  "covered_topic_ids": [],
-  "entries": []
+  "used_arxiv_ids": [
+    "2612.23092"
+  ],
+  "covered_topic_ids": [
+    "linux-dma-cache-coherency"
+  ],
+  "entries": [
+    {
+      "date": "2026-12-20",
+      "file": "daily/2026-12/2026-12-20.md",
+      "arxiv_id": "2612.23092",
+      "paper_title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
+      "topic_id": "linux-dma-cache-coherency",
+      "topic_title": "Linux DMA 映射体系（一致性 DMA vs 流式 DMA）与 ARM-FPGA Cache 一致性排障",
+      "keywords": [
+        "Ternary LLM/VLA",
+        "Kria KV260",
+        "Integer Attention",
+        "DDR Bandwidth",
+        "Linux DMA",
+        "Cache Coherency"
+      ]
+    }
+  ]
 }

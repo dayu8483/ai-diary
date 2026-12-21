@@ -32,13 +32,7 @@
 
 ---
 
-## 🔗 绑定 GitHub 远程仓库（只需配置一次）
+## 🔗 GitHub 远程同步仓库
 
-本地已初始化 Git 仓库。在 GitHub 新建一个空仓库（公开仓库可放简历展示，私有仓库可自用）后，在当前目录执行：
-
-```powershell
-git -C "E:/海康威视/EdgeAI-Embedded-Daily" remote add origin https://github.com/<你的用户名>/EdgeAI-Embedded-Daily.git
-git -C "E:/海康威视/EdgeAI-Embedded-Daily" push -u origin main
-```
-
-绑定完成后，每日 `08:00` 定时任务生成完笔记会自动执行 `git commit` 并 `git push` 同步到 GitHub。
+- **远程仓库**：[https://github.com/dayu8483/ai-diary](https://github.com/dayu8483/ai-diary)
+- **自动同步机制**：每日早上 `08:00 (Asia/Shanghai)` 定时任务生成完笔记后，自动执行 `git commit` 与 `git push origin HEAD` 同步至 GitHub。

@@ -1,17 +1,35 @@
 {
   "stats": {
-    "total_days": 1,
-    "papers_count": 1,
-    "topics_count": 1,
-    "last_updated": "2026-12-20"
+    "total_days": 2,
+    "papers_count": 2,
+    "topics_count": 2,
+    "last_updated": "2026-12-22"
   },
   "used_arxiv_ids": [
-    "2612.23092"
+    "2612.23092",
+    "2612.33878"
   ],
   "covered_topic_ids": [
-    "linux-dma-cache-coherency"
+    "linux-dma-cache-coherency",
+    "linux-cma-dmabuf-zerocopy"
   ],
   "entries": [
+    {
+      "date": "2026-12-22",
+      "file": "daily/2026-12/2026-12-22.md",
+      "arxiv_id": "2612.33878",
+      "paper_title": "Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs",
+      "topic_id": "linux-cma-dmabuf-zerocopy",
+      "topic_title": "CMA 连续内存分配器与 DMA-BUF 跨子系统零拷贝机制全链路拆解",
+      "keywords": [
+        "Systolic Array",
+        "LUTRAM/SRL",
+        "Vitis HLS II=1",
+        "Kria KV260",
+        "Linux CMA",
+        "DMA-BUF Zero-Copy"
+      ]
+    },
     {
       "date": "2026-12-20",
       "file": "daily/2026-12/2026-12-20.md",

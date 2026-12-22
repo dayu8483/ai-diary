@@ -13,3 +13,14 @@
   3. **Bit-Exact 纯整数 Attention**：`INT8` QKV + 第一遍精确求行最大值 $m$ + 第二遍 20-bit 查表指数与 DSP48 40-bit 累加，仅把最后标量除法留给 ARM 核，消除浮点累加顺序漂移，实现 C 模型与上板 RTL 逐字节一致。
 
 ---
+
+
+## [2026-12-22] LUTRAM 分布式移位寄存器脉动阵列（`arXiv:2612.33878` - Vitis HLS on KV260）
+
+- **核心指标**：AMD Kria KV260（300 MHz，16-bit `ap_int`）上实现 **32×32** 脉动阵列，延迟 **6.900–9.712 μs（2,091–2,943 cycles）**，资源占用 **83% DSP / 33% LUT / 17% FF / 2% BRAM**，归一化吞吐（2.04–2.87 cycles/output）相比参考基准提升 **1.5×–2.1×**。
+- **面试速记 3 要点**：
+  1. **为什么不用集中式 BRAM 喂脉动阵列？** BRAM 虽密但有**多周期读延迟**与端口限制，极易导致后端 PE 阵列出现流水线停顿气泡；改用 `#pragma HLS BIND_STORAGE` 映射至 **SRL / 分布式 LUTRAM**，单周期移位直供数据，将 BRAM 压低至 **2%**（从 36% 降下）。
+  2. **LUT/FF 与 BRAM 怎么平衡？** 先以 `TILE_SIZE` 分块 + PE 边界 `UNROLL`，再用 `#pragma HLS ARRAY_PARTITION`（如 `factor=8`）把非同时活跃的数据切片下沉到 BRAM，避免全寄存器展开撑爆 LUT（70% → 45% → 33%）。
+  3. **怎么逼出 `II=1`？** 消除传输循环的数据相关分支（配合 `#pragma HLS PIPELINE II=1`）挽回 ~3,072 cycles；拆掉累加中间缓冲改为部分和直写输出数组，再砍 ~2,048 cycles init/drain 开销。
+
+---

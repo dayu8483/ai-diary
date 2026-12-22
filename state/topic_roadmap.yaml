@@ -13,7 +13,7 @@ topics:
     category: embedded_linux
     title: "CMA 连续内存分配器与 DMA-BUF 跨子系统零拷贝机制全链路拆解"
     focus: "CMA 预留与回收, dma_buf export/import, V4L2/NPU/FPGA 之间免 memcpy 数据共享"
-    status: pending
+    status: done
 
   - id: zynq-axi-dma-driver
     category: hw_sw_codesign

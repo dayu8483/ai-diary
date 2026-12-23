@@ -24,3 +24,14 @@
   3. **怎么逼出 `II=1`？** 消除传输循环的数据相关分支（配合 `#pragma HLS PIPELINE II=1`）挽回 ~3,072 cycles；拆掉累加中间缓冲改为部分和直写输出数组，再砍 ~2,048 cycles init/drain 开销。
 
 ---
+
+
+## [2026-12-23] 边缘 FPGA 投机推理打破自回归带宽墙（`arXiv:2612.19859` - BASIL on KV260/ZCU102）
+
+- **核心指标**：在 19.2 GB/s PS DDR4 带宽（300 MHz）下部署 **Qwen3-4B（`W4A12KV8`）**，KV260（8 TPE，5.192 W）实现 **29.4 tokens/s** 解码（5.66 tokens/J，**3.18×** AR 带宽上限）；ZCU102（16 TPE，9.135 W）实现 **40.1 tokens/s** 解码（4.39 tokens/J，**4.33×** AR 带宽上限）；以 Orin Nano 18.8% 带宽取得 1.72×/1.33× 解码能效。
+- **面试速记 3 要点**：
+  1. **如何让投机解码在草稿阶段也共享权重？** 用基于块扩散的 **DFlash** 替代自回归草稿，将 Prefill、Parallel Drafting、Target Verification 统一到 $N$ 个共享 TPE 上，且令投机块大小 $B = \min(N, 16)$，使草稿与验证每轮仅从 DDR 读一次权重与历史 KV（4×128-bit 交织 AXI 转 512-bit 广播）。
+  2. **DSP48E2 `W4A12` 双通道打包技巧**：利用预加器与乘法器在 27×18 物理台阶上 `INT4~INT12` 同占 68 DSP 的特性选 `W4A12KV8`；将 $w_1, w_0$ 隔 19-bit 放入 `A[22:19]`/`D[3:0]` 乘以 `B[11:0]`，末级加 `RND=2^18` 偏置，零组合逻辑损耗直接拆出高低两路累加和；同一套 DSP 链复用 **DOT**（`PCIN` 级联）与 **AXPY**（本地 `P` 反馈算 $PV$）。
+  3. **FFN 与 Attention 计算重叠**：FFN 重排 Gate/Up 通道对齐，使 MAC 算 tile $k+1$ 与 SFU 算 tile $k$ SwiGLU 重叠；Attention 采用双行缓冲，使 SFU 算 `Softmax(h+1)` 与 MAC 串行算 `PV(h)` + `QK(h+2)` 重叠，消除算子间气泡。
+
+---

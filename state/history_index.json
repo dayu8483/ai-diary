@@ -1,19 +1,37 @@
 {
   "stats": {
-    "total_days": 2,
-    "papers_count": 2,
-    "topics_count": 2,
-    "last_updated": "2026-12-22"
+    "total_days": 3,
+    "papers_count": 3,
+    "topics_count": 3,
+    "last_updated": "2026-12-23"
   },
   "used_arxiv_ids": [
     "2612.23092",
-    "2612.33878"
+    "2612.33878",
+    "2612.19859"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
-    "linux-cma-dmabuf-zerocopy"
+    "linux-cma-dmabuf-zerocopy",
+    "zynq-axi-dma-driver"
   ],
   "entries": [
+    {
+      "date": "2026-12-23",
+      "file": "daily/2026-12/2026-12-23.md",
+      "arxiv_id": "2612.19859",
+      "paper_title": "BASIL: Breaking the Autoregressive Bandwidth Limit with Co-Designed Speculative Inference on Edge FPGAs",
+      "topic_id": "zynq-axi-dma-driver",
+      "topic_title": "SoC FPGA (Zynq/MPSoC) 下 AXI-DMA 散聚模式 (Scatter-Gather) Linux 驱动设计与吞吐优化",
+      "keywords": [
+        "Speculative Decoding",
+        "DFlash",
+        "W4A12KV8 DSP Packing",
+        "KV260/ZCU102",
+        "AXI-DMA Scatter-Gather",
+        "Interrupt Coalescing"
+      ]
+    },
     {
       "date": "2026-12-22",
       "file": "daily/2026-12/2026-12-22.md",

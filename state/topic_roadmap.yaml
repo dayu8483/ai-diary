@@ -19,7 +19,7 @@ topics:
     category: hw_sw_codesign
     title: "SoC FPGA (Zynq/MPSoC) 下 AXI-DMA 散聚模式 (Scatter-Gather) Linux 驱动设计与吞吐优化"
     focus: "AXI4-Stream, BD 描述符环, 中断合并 (Interrupt Coalescing), 带宽打满调优"
-    status: pending
+    status: done
 
   # 第二阶段：Linux 设备树、驱动模型与并发中断
   - id: device-tree-platform-probe

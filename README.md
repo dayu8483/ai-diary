@@ -5,10 +5,10 @@
 
 ## 📊 积攒进度看板
 
-- **累计打卡天数**：2 天
-- **已精读 FPGA AI 论文**：2 篇
-- **已攻克 Linux / 软硬协同专题**：2 个
-- **最近更新日期**：2026-12-22
+- **累计打卡天数**：3 天
+- **已精读 FPGA AI 论文**：3 篇
+- **已攻克 Linux / 软硬协同专题**：3 个
+- **最近更新日期**：2026-12-23
 
 ---
 
@@ -28,6 +28,7 @@
 
 | 日期 | FPGA AI 加速论文精读 | 嵌入式 Linux / 软硬协同专题 | 核心关键词 |
 | :--- | :--- | :--- | :--- |
+| [2026-12-23](./daily/2026-12/2026-12-23.md) | `arXiv:2612.19859` BASIL 端侧 FPGA 并行投机推理 (Qwen3-4B `W4A12KV8`, ZCU102 40.1 tok/s, 突破 AR 带宽上限 4.33×) | SoC FPGA 下 AXI-DMA 散聚模式 (Scatter-Gather) Linux 驱动设计与吞吐优化 | `Speculative Decoding`, `DFlash`, `DSP Packing`, `AXI-DMA SG`, `Interrupt Coalescing` |
 | [2026-12-22](./daily/2026-12/2026-12-22.md) | `arXiv:2612.33878` LUTRAM 分布式移位寄存器脉动阵列 (KV260 32×32 `II=1`, BRAM 压至 2%, 吞吐 1.5×–2.1×) | CMA 连续内存分配器与 DMA-BUF 跨子系统零拷贝机制全链路拆解 | `Systolic Array`, `LUTRAM/SRL`, `Vitis HLS`, `Linux CMA`, `DMA-BUF` |
 | [2026-12-20](./daily/2026-12/2026-12-20.md) | `arXiv:2612.23092` BitVLA on an Edge FPGA (KV260 端到端 2.82B 三值模型 51× 加速) | Linux DMA 映射体系（一致性 vs 流式 DMA）与 ARM-FPGA Cache 一致性排障 | `1.58-bit 量化`, `Integer Attention`, `DMA`, `Cache Coherency`, `Zynq MPSoC` |
 

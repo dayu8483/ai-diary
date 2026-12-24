@@ -1,21 +1,39 @@
 {
   "stats": {
-    "total_days": 3,
-    "papers_count": 3,
-    "topics_count": 3,
-    "last_updated": "2026-12-23"
+    "total_days": 4,
+    "papers_count": 4,
+    "topics_count": 4,
+    "last_updated": "2026-12-24"
   },
   "used_arxiv_ids": [
     "2612.23092",
     "2612.33878",
-    "2612.19859"
+    "2612.19859",
+    "2612.25365"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
     "linux-cma-dmabuf-zerocopy",
-    "zynq-axi-dma-driver"
+    "zynq-axi-dma-driver",
+    "device-tree-platform-probe"
   ],
   "entries": [
+    {
+      "date": "2026-12-24",
+      "file": "daily/2026-12/2026-12-24.md",
+      "arxiv_id": "2612.25365",
+      "paper_title": "Exploring Hardware Support for Ternary LLMs in CPUs",
+      "topic_id": "device-tree-platform-probe",
+      "topic_title": "设备树 (Device Tree) DTB 解析全流程与 platform_driver 匹配 probe 底层机制",
+      "keywords": [
+        "Ternary LLM",
+        "RISC-V Rocket",
+        "Custom R4-type SIMD",
+        "Chipyard / vivado-risc-v",
+        "Device Tree DTB",
+        "platform_driver probe"
+      ]
+    },
     {
       "date": "2026-12-23",
       "file": "daily/2026-12/2026-12-23.md",

@@ -26,7 +26,7 @@ topics:
     category: embedded_linux
     title: "设备树 (Device Tree) DTB 解析全流程与 platform_driver 匹配 probe 底层机制"
     focus: "of_match_table, reg/interrupts/dma-ranges 属性解析, pinctrl 与 gpio 子系统联动"
-    status: pending
+    status: done
 
   - id: interrupt-top-bottom-halves
     category: embedded_linux

@@ -15,3 +15,15 @@
   4. **隐形内存泄漏怎么抓？** 直查 `/sys/kernel/debug/dma_buf/bufinfo`，核对未归零的 `count`（引用计数）、Exporter 名称与残留的 Attached Devices；延迟抖动查 `ftrace` 的 `cma:cma_alloc_*`。
 
 ---
+
+
+## [2026-12-24] 设备树 DTB 解析与 `platform_driver` `probe` 底层机制（`device-tree-platform-probe`）
+
+- **核心链路**：U-Boot 经 `x0`/`r2` 传 DTB 物理基址 → `setup_arch()` 扫描内存与 `bootargs` → `unflatten_device_tree()` 展开为 `device_node` 树 → `of_platform_default_populate_init()` 实例化 `platform_device` → `platform_match()` 匹配 → `really_probe()` 自动执行 `pinctrl_bind_pins()` & `of_dma_configure_id()` → 驱动 `probe()`。
+- **面试速记 4 连击**：
+  1. **`platform_match()` 5 级优先级**：`driver_override` → **`of_match_table`（`compatible`）** → `acpi_match_table` → `id_table` → 同名字符串兜底；匹配成功后用 `of_device_get_match_data()` 取 IP 私有配置。
+  2. **核心 API 防坑**：寄存器用 `devm_platform_ioremap_resource()`；中断**必须用 `platform_get_irq()`**（走 `irq_domain` 把 `hwirq` 映射为 `virq`）而非旧 `IORESOURCE_IRQ`；GPIO 用 `devm_gpiod_get()` 自动处理 `GPIO_ACTIVE_LOW` 逻辑反转。
+  3. **`pinctrl` 与 `-EPROBE_DEFER` 时机**：`pinctrl_bind_pins()` 在驱动 `probe()` **之前**由 `really_probe()` 自动执行；若 pinmux 控制器未就绪或引脚冲突，驱动根本不会进入自己的 `probe()`。
+  4. **无日志不进 `probe()` 秒级排障**：先查 `/sys/bus/platform/devices/`（检查父节点是否缺 `simple-bus` 或错把 I2C/SPI 子节点当平台设备）；再查 **`/sys/kernel/debug/devices_deferred`** 抓静默 `-EPROBE_DEFER`；最后用 `dtc -I fs /sys/firmware/devicetree/base` 反编译运行态设备树核对覆盖情况。
+
+---

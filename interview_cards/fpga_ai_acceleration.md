@@ -35,3 +35,14 @@
   3. **FFN 与 Attention 计算重叠**：FFN 重排 Gate/Up 通道对齐，使 MAC 算 tile $k+1$ 与 SFU 算 tile $k$ SwiGLU 重叠；Attention 采用双行缓冲，使 SFU 算 `Softmax(h+1)` 与 MAC 串行算 `PV(h)` + `QK(h+2)` 重叠，消除算子间气泡。
 
 ---
+
+
+## [2026-12-24] RISC-V 原生三值 LLM SIMD 扩展（`arXiv:2612.25365` - Rocket FPGA 原型）
+
+- **核心指标**：在 Chisel 中为 64-bit 顺序 RISC-V 核（Rocket）新增单周期三值 SIMD 点积指令，Digilent Nexys Video 上仅增加 **+1.25% LUT（625 个）/+0.22% FF/+0 BRAM/+0 DSP**；`ggml_vec_dot_i2_i8_s` 核级周期加速 **10.58×**（超越最大 Saturn 向量单元 `VLEN=256, DLEN=128` 3.17×，面积不到其 1/3）；Genesys 2 4 核跑原生 Debian Linux `llama-cli`（1B BitNet 模型）端到端加速 **3.24×（1 线程）/ 2.70×（4 线程）**，单核反超 4 个基线核。
+- **面试速记 3 要点**：
+  1. **为什么通用 CPU/RVV 跑 1.58-bit LLM 依然慢？** 最小原生整数位宽是 INT8，计算前必须先做 2-bit 权重软件解包；自定义 `custom-0` R4-type 指令用 `rs1`+`rs2` 装 16 个 `int8` 激活、`rs3` 装 32 个 2-bit 权重（`funct3[0]` 选高低半字），**单周期直出点积且 0 乘法器**。
+  2. **三源操作数微架构改造成本**：在 Rocket 顺序核 RegFile 新增第 3 读端口（`rs3`），并同步扩展**冒险检测**与 **Bypass 旁路网络**，通过 C 宏内联汇编接入 `bitnet.cpp`/`llama.cpp`（零编译器魔改）。
+  3. **瓶颈转移与多核扩缩规律**：350M 模型上量化核耗时占比从 **55.47% 压到 4.40%**，按 Amdahl 定律将瓶颈转移至无硬件加速的 `vec_dot_f16`（占 91.15%）；且 4 线程加速比从 3.24× 降至 2.70×，说明算力卡点打通后多核开始撞向共享 DDR 带宽墙。
+
+---

@@ -5,10 +5,10 @@
 
 ## 📊 积攒进度看板
 
-- **累计打卡天数**：4 天
-- **已精读 FPGA AI 论文**：4 篇
-- **已攻克 Linux / 软硬协同专题**：4 个
-- **最近更新日期**：2026-12-24
+- **累计打卡天数**：5 天
+- **已精读 FPGA AI 论文**：5 篇
+- **已攻克 Linux / 软硬协同专题**：5 个
+- **最近更新日期**：2026-12-25
 
 ---
 
@@ -28,6 +28,7 @@
 
 | 日期 | FPGA AI 加速论文精读 | 嵌入式 Linux / 软硬协同专题 | 核心关键词 |
 | :--- | :--- | :--- | :--- |
+| [2026-12-25](./daily/2026-12/2026-12-25.md) | `arXiv:2602.20515` FAST-Prefill 长上下文动态稀疏 LLM 加速 (U280 DSP+LUT 混合阵列 / 4K-128K TTFT 2.5× / 能效 4.5× vs A5000) | Linux 中断子系统：GIC 分发、上半部与下半部（Softirq / Tasklet / Workqueue / Threaded IRQ）选型 | `Long-Context Prefill`, `Hybrid MPU`, `Liveness Cache`, `ARM GIC`, `Threaded IRQ` |
 | [2026-12-24](./daily/2026-12/2026-12-24.md) | `arXiv:2612.25365` RISC-V Rocket 原生三值 LLM SIMD 扩展 (+1.25% LUT/0 DSP, 核级 10.58×, 1B Linux 端到端 3.24×) | 设备树 (Device Tree) DTB 解析全流程与 `platform_driver` 匹配 `probe` 底层机制 | `Ternary LLM`, `RISC-V Rocket`, `Custom SIMD`, `Device Tree`, `platform_probe` |
 | [2026-12-23](./daily/2026-12/2026-12-23.md) | `arXiv:2612.19859` BASIL 端侧 FPGA 并行投机推理 (Qwen3-4B `W4A12KV8`, ZCU102 40.1 tok/s, 突破 AR 带宽上限 4.33×) | SoC FPGA 下 AXI-DMA 散聚模式 (Scatter-Gather) Linux 驱动设计与吞吐优化 | `Speculative Decoding`, `DFlash`, `DSP Packing`, `AXI-DMA SG`, `Interrupt Coalescing` |
 | [2026-12-22](./daily/2026-12/2026-12-22.md) | `arXiv:2612.33878` LUTRAM 分布式移位寄存器脉动阵列 (KV260 32×32 `II=1`, BRAM 压至 2%, 吞吐 1.5×–2.1×) | CMA 连续内存分配器与 DMA-BUF 跨子系统零拷贝机制全链路拆解 | `Systolic Array`, `LUTRAM/SRL`, `Vitis HLS`, `Linux CMA`, `DMA-BUF` |

@@ -46,3 +46,14 @@
   3. **瓶颈转移与多核扩缩规律**：350M 模型上量化核耗时占比从 **55.47% 压到 4.40%**，按 Amdahl 定律将瓶颈转移至无硬件加速的 `vec_dot_f16`（占 91.15%）；且 4 线程加速比从 3.24× 降至 2.70×，说明算力卡点打通后多核开始撞向共享 DDR 带宽墙。
 
 ---
+
+
+## [2026-12-25] 长上下文动态稀疏 Prefill 加速器（`arXiv:2602.20515` - FAST-Prefill on Alveo U280）
+
+- **核心指标**：AMD Alveo U280（**175 MHz**，5.4 TOPS，W8A8）运行 Llama-3.2-1B/3B 与 Qwen2.5-1B（**4K–128K** 上下文，Batch=1），资源占用 **64.3% LUT (838k) / 47.3% FF / 55.8% BRAM / 95.0% URAM / 71.6% DSP (6,459)**；相比 Nvidia RTX A5000（222 TOPS），TTFT 提速 **1.5×–2.5×**，能效提升 **4.5×**。
+- **面试速记 3 要点**：
+  1. **如何用有限 LUT/BRAM 生成动态稀疏索引而不写爆片外？** SIGU 按块号升序长突发顺序读取 Key 块，常驻复用最后 128 个 Query $\hat{Q}$，在 BRAM 内边流边累加 Vertical/Slash/Pooled 得分，并用比较器树+前缀加法器做覆盖率 Top-k（淘汰 `argsort`），把 `~4 GB` 中间张量压成 **`~4 KB`**。
+  2. **动态稀疏 KV Cache 怎么防 HBM 短突发与片上颠簸？** SAU 将调度从 Query-Major 反转为 **KV-Block-Major** 线性桶化 Job List；16 MB URAM 采用 **Liveness 驱动双层缓存**——用精确“剩余引用计数”实现**归零即逐出（Evict-on-Nil）**，并设 $T_{hot}=50\%$ 划分 Hot/Cold Tier 防颠簸，达到 **65% 命中率**（**2.5×** TTFT 收益），再用 Keyed Accumulation 原地累加乱序部分和。
+  3. **DSP 见顶但 LUT 闲置 85% 怎么破？** Hybrid MPU 对 INT8 乘加实施 **4-bit Nibble 位平面分解**（拆为 4 个 `INT4×INT4` LUT 查找表 + 快速进位链累加），用闲置 LUT 额外搭出 **6 组 32×32** 脉动阵列与原有 6 组 DSP 阵列并行（共 12 组），延迟再提速 **1.8×**。
+
+---

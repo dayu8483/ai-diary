@@ -32,7 +32,7 @@ topics:
     category: embedded_linux
     title: "Linux 中断子系统：GIC 分发、上半部与下半部（Softirq / Tasklet / Workqueue / Threaded IRQ）选型"
     focus: "FPGA PL 端中断接入 PS GIC, 中断延迟测量, 何时必须用 Threaded IRQ"
-    status: pending
+    status: done
 
   - id: kernel-concurrency-locking
     category: embedded_linux

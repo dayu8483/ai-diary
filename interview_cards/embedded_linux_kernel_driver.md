@@ -27,3 +27,15 @@
   4. **无日志不进 `probe()` 秒级排障**：先查 `/sys/bus/platform/devices/`（检查父节点是否缺 `simple-bus` 或错把 I2C/SPI 子节点当平台设备）；再查 **`/sys/kernel/debug/devices_deferred`** 抓静默 `-EPROBE_DEFER`；最后用 `dtc -I fs /sys/firmware/devicetree/base` 反编译运行态设备树核对覆盖情况。
 
 ---
+
+
+## [2026-12-25] Linux 中断子系统：GIC 分发、上半部与下半部选型（`interrupt-top-bottom-halves`）
+
+- **核心链路**：FPGA PL `pl_ps_irq` (GIC SPI) → GIC Distributor 路由 → CPU 读 `IAR` 取 `hwirq` → `irq_domain` 映为 `virq` → `handle_fasteoi_irq` → 上半部 `handler`（微秒级确认，返回 `IRQ_WAKE_THREAD`）→ `irq/<virq>` 实时线程（`SCHED_FIFO=50`）安全持锁、清硬件中断、同步 DMA 并 `wake_up` 用户态。
+- **面试速记 4 连击**：
+  1. **四大下半部怎么选？** `Softirq`（不可睡眠、可多核并发、仅核心子系统静态用）；`Tasklet`（不可睡眠、单核串行、**已逐步弃用**）；`Workqueue`（`kworker` 进程可睡眠，适合非紧迫后台任务）；**`Threaded IRQ`（现代驱动首选，独占实时内核线程、可睡眠拿 `mutex`）**。
+  2. **电平中断用 Threaded IRQ 必传什么标志？** 必须加 **`IRQF_ONESHOT`**！否则上半部返回 `IRQ_WAKE_THREAD` 并写 GIC `EOI` 后，高电平未清会导致 GIC 立即重入硬中断，瞬间引发无限中断风暴死机。
+  3. **跨上下文加锁铁律**：只要自旋锁可能被 HardIRQ 访问，进程上下文必须用 **`spin_lock_irqsave()`**；中断上下文严禁 `mutex_lock`/`msleep`/`GFP_KERNEL`（防 `scheduling while atomic`），测试期必开 `CONFIG_PROVE_LOCKING (lockdep)`。
+  4. **中断延迟毛刺怎么定量定位？** 软件侧用 `ftrace`（`irqsoff` tracer + `irq_handler_entry` → `sched_wakeup` → `sched_switch`）拆解硬中断延迟与线程调度延迟；软硬协同侧把 `pl_ps_irq` 与驱动入口翻转的 EMIO GPIO 同接 **Vivado ILA** 直测端到端微秒延迟。
+
+---

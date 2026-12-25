@@ -1,23 +1,41 @@
 {
   "stats": {
-    "total_days": 4,
-    "papers_count": 4,
-    "topics_count": 4,
-    "last_updated": "2026-12-24"
+    "total_days": 5,
+    "papers_count": 5,
+    "topics_count": 5,
+    "last_updated": "2026-12-25"
   },
   "used_arxiv_ids": [
     "2612.23092",
     "2612.33878",
     "2612.19859",
-    "2612.25365"
+    "2612.25365",
+    "2602.20515"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
     "linux-cma-dmabuf-zerocopy",
     "zynq-axi-dma-driver",
-    "device-tree-platform-probe"
+    "device-tree-platform-probe",
+    "interrupt-top-bottom-halves"
   ],
   "entries": [
+    {
+      "date": "2026-12-25",
+      "file": "daily/2026-12/2026-12-25.md",
+      "arxiv_id": "2602.20515",
+      "paper_title": "FAST-Prefill: FPGA Accelerated Sparse Attention for Long Context LLM Prefill",
+      "topic_id": "interrupt-top-bottom-halves",
+      "topic_title": "Linux 中断子系统：GIC 分发、上半部与下半部（Softirq / Tasklet / Workqueue / Threaded IRQ）选型",
+      "keywords": [
+        "Long-Context Prefill",
+        "Sparse Attention",
+        "Hybrid MPU (DSP+LUT)",
+        "Liveness Dual-Tier Cache",
+        "ARM GIC / Threaded IRQ",
+        "IRQF_ONESHOT"
+      ]
+    },
     {
       "date": "2026-12-24",
       "file": "daily/2026-12/2026-12-24.md",

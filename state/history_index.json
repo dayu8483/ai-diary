@@ -1,25 +1,43 @@
 {
   "stats": {
-    "total_days": 5,
-    "papers_count": 5,
-    "topics_count": 5,
-    "last_updated": "2026-12-25"
+    "total_days": 6,
+    "papers_count": 6,
+    "topics_count": 6,
+    "last_updated": "2026-12-26"
   },
   "used_arxiv_ids": [
     "2612.23092",
     "2612.33878",
     "2612.19859",
     "2612.25365",
-    "2602.20515"
+    "2602.20515",
+    "2511.06174"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
     "linux-cma-dmabuf-zerocopy",
     "zynq-axi-dma-driver",
     "device-tree-platform-probe",
-    "interrupt-top-bottom-halves"
+    "interrupt-top-bottom-halves",
+    "kernel-concurrency-locking"
   ],
   "entries": [
+    {
+      "date": "2026-12-26",
+      "file": "daily/2026-12/2026-12-26.md",
+      "arxiv_id": "2511.06174",
+      "paper_title": "LUT-LLM: Efficient Large Language Model Inference with Memory-based Computations on FPGAs",
+      "topic_id": "kernel-concurrency-locking",
+      "topic_title": "Linux 内核并发与同步原语深度对比：Spinlock、Mutex、RCU 与原子操作死锁排查",
+      "keywords": [
+        "LUT-LLM",
+        "Co-Quantization",
+        "2D-PSum / BPCSU",
+        "Alveo V80",
+        "Spinlock irqsave",
+        "RCU / lockdep"
+      ]
+    },
     {
       "date": "2026-12-25",
       "file": "daily/2026-12/2026-12-25.md",

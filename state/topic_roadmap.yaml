@@ -38,7 +38,7 @@ topics:
     category: embedded_linux
     title: "Linux 内核并发与同步原语深度对比：Spinlock、Mutex、RCU 与原子操作死锁排查"
     focus: "中断上下文睡眠禁忌, irqsave 变体, RCU 读多写少机制, lockdep 死锁检测"
-    status: pending
+    status: done
 
   - id: uio-vs-kernel-driver-fpga
     category: hw_sw_codesign

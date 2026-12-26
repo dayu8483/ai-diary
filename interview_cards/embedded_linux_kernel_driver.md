@@ -39,3 +39,16 @@
   4. **中断延迟毛刺怎么定量定位？** 软件侧用 `ftrace`（`irqsoff` tracer + `irq_handler_entry` → `sched_wakeup` → `sched_switch`）拆解硬中断延迟与线程调度延迟；软硬协同侧把 `pl_ps_irq` 与驱动入口翻转的 EMIO GPIO 同接 **Vivado ILA** 直测端到端微秒延迟。
 
 ---
+
+
+
+## [2026-12-26] Linux 内核并发与同步原语对比与死锁排查（`kernel-concurrency-locking`）
+
+- **核心定位**：围绕多核 SMP + 硬/软中断 + 内核抢占并发环境，按“**能否中断使用 / 能否睡眠 / 读写比**”精准选型 `atomic_t`、`spinlock_t`、`mutex` 与 **RCU**，并依托 `lockdep` + `irqsoff` + `lock_stat` 根治死锁与毛刺。
+- **面试速记 4 连击**：
+  1. **`spin_lock` vs `spin_lock_irqsave` 铁律**：只要锁会被硬中断（或软中断）访问，进程上下文**必须用 `spin_lock_irqsave()`** 关本地中断并保存 `flags`；否则进程持锁时被同核中断打断去抢同一把锁，瞬间同核死锁（Hard Lockup）。
+  2. **`qspinlock` 为什么取代 `ticket_spinlock`？** `ticket` 全局轮询导致多核 Cache Line Bouncing（MESI 广播风暴）；`qspinlock`（基于 MCS）让每个竞争核在各自的 **Per-CPU 节点**上自旋，仅监听本地缓存行，彻底解决多核争用扩展性瓶颈（ARM64 依托 LSE/LL-SC）。
+  3. **RCU 读端防坑与宽限期原理**：读端 `rcu_read_lock()` 仅禁抢占且**绝不能睡眠**，取指针必须用 **`rcu_dereference()`**（保证数据依赖屏障）；写端用 `rcu_assign_pointer()` 原子切换后，等所有 CPU 核都至少经历一次 **静止状态（QS：切换/用户态/Idle）** 即完成宽限期（`synchronize_rcu()` / `call_rcu()`），随后安全 `kfree` 旧内存。
+  4. **死锁与长持锁工具链**：测试必开 **`CONFIG_PROVE_LOCKING`（`lockdep`）** 提前捕获 AB-BA 锁环与“关中断/开中断混用”隐患（配合 Pstore/Ramoops 留存看门狗复位前现场）；用 `ftrace (irqsoff)` 抓单次关中断最长调用栈，用 `/proc/lock_stat` 抓高争用锁并拆分或改无锁 `kfifo`。
+
+---

@@ -1,9 +1,9 @@
 {
   "stats": {
-    "total_days": 6,
-    "papers_count": 6,
-    "topics_count": 6,
-    "last_updated": "2026-12-26"
+    "total_days": 7,
+    "papers_count": 7,
+    "topics_count": 7,
+    "last_updated": "2026-12-28"
   },
   "used_arxiv_ids": [
     "2612.23092",
@@ -11,7 +11,8 @@
     "2612.19859",
     "2612.25365",
     "2602.20515",
-    "2511.06174"
+    "2511.06174",
+    "2611.27323"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
@@ -19,9 +20,26 @@
     "zynq-axi-dma-driver",
     "device-tree-platform-probe",
     "interrupt-top-bottom-halves",
-    "kernel-concurrency-locking"
+    "kernel-concurrency-locking",
+    "uio-vs-kernel-driver-fpga"
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "file": "daily/2026-12/2026-12-28.md",
+      "arxiv_id": "2611.27323",
+      "paper_title": "Cruella: A Unified Microscaling and Floating-Point Dot-Product Unit for LLM Inference on FPGAs",
+      "topic_id": "uio-vs-kernel-driver-fpga",
+      "topic_title": "控制 FPGA IP 核的架构权衡：用户态 UIO/VFIO 驱动 vs 标准内核态字符设备驱动",
+      "keywords": [
+        "Cruella UDPU",
+        "MXFP4 / BF16",
+        "DSP48E2 Packing",
+        "Alveo U55C",
+        "UIO / VFIO",
+        "pgprot_noncached"
+      ]
+    },
     {
       "date": "2026-12-26",
       "file": "daily/2026-12/2026-12-26.md",

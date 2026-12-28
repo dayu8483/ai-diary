@@ -44,7 +44,7 @@ topics:
     category: hw_sw_codesign
     title: "控制 FPGA IP 核的架构权衡：用户态 UIO/VFIO 驱动 vs 标准内核态字符设备驱动"
     focus: "mmap 寄存器映射, UIO 中断阻塞 read/poll, 安全性与延迟对比"
-    status: pending
+    status: done
 
   # 第三阶段：FPGA AI 加速工程基础与软硬接口（配合每日论文联动）
   - id: roofline-bandwidth-wall

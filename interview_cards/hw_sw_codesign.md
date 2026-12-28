@@ -26,3 +26,17 @@
   3. **`S2MM_DMASR` 报 `Halted + DMAIntErr` 查哪三处？** ① PL 端 `AXIS_TLAST` 脉冲时机是否与 BD 期望字节数严格对齐（提前/滞后均炸）；② BD 长度是否超出 Vivado IP 的 `Buffer Length` 位宽；③ 拆包时是否误把中间 BD 设为 `EOF`。
 
 ---
+
+
+## [2026-12-28] 控制 FPGA IP 核的架构权衡：UIO/VFIO vs 标准内核态字符设备驱动（`uio-vs-kernel-driver-fpga`）
+
+- **选型铁律**：
+  - **纯 AXI-Lite 寄存器 + 低频中断 / 实验室原型验证** → **`UIO (generic-uio)`**（配置简单、用户态直接 `mmap` 纳秒级控制，但不支持安全 DMA 与多进程隔离）；
+  - **带硬件 IOMMU/SMMU 的极速用户态 DMA 引擎（如 DPDK/SPDK）** → **`VFIO`**（`eventfd` 中断 + SMMU 页表级内存隔离）；
+  - **量产级嵌入式产品（涉及 AXI-DMA / CMA / V4L2 / 进程崩溃防踩内存）** → **标准内核态字符设备驱动 (`cdev` + `Threaded IRQ`)**。
+- **高频必杀追问**：
+  1. **`uio_pdrv_genirq` 怎么防高电平中断风暴？为什么用户态清完中断必须 `write(fd, &1, 4)`？** 内核并不知道自定义 IP 的清中断寄存器地址，因此 HardIRQ 回调会先调 **`disable_irq_nosync()`** 屏蔽该核中断并唤醒 `read()`；用户态经 `mmap` 清完 IP ISR 后若忘了 `write(fd, &1, 4)` 重新触发 `enable_irq()`，后续中断就永远丢了；反之自写驱动若未在 ISR 清电平就返回 `IRQ_HANDLED`，立刻触发 **`irq X: nobody cared`** 风暴卡死。
+  2. **驱动 `mmap()` 映射 FPGA 寄存器时为什么必须设 `pgprot_noncached()`？** 否则 ARM64 会按 Cacheable 普通内存缓存并做写合并，导致写入启动信号迟迟不到达 PL 端（可用 ILA 抓 AXI-Lite 验证），或用户态轮询状态寄存器一直命中 L1 Cache 旧值死等超时。
+  3. **为什么带 DMA 的量产项目禁用 UIO？** 用户态程序若被 `kill -9` 或段错误崩溃，内核不知情并回收物理内存分给新进程，而 FPGA 还在跑的“僵尸 DMA”会持续踩坏新进程或内核内存；必须在内核驱动 `release()` 回调里强制复位 IP 停掉 DMA 并执行 `dma_unmap`。
+
+---

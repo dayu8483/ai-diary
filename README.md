@@ -5,10 +5,10 @@
 
 ## 📊 积攒进度看板
 
-- **累计打卡天数**：7 天
-- **已精读 FPGA AI 论文**：7 篇
-- **已攻克 Linux / 软硬协同专题**：7 个
-- **最近更新日期**：2026-12-28
+- **累计打卡天数**：8 天
+- **已精读 FPGA AI 论文**：8 篇
+- **已攻克 Linux / 软硬协同专题**：8 个
+- **最近更新日期**：2026-12-31
 
 ---
 
@@ -28,6 +28,7 @@
 
 | 日期 | FPGA AI 加速论文精读 | 嵌入式 Linux / 软硬协同专题 | 核心关键词 |
 | :--- | :--- | :--- | :--- |
+| [2026-12-31](./daily/2026-12/2026-12-31.md) | `arXiv:2510.15926` TeLLMe v2 端侧三值 LLM 查表加速器 (KV260 250MHz / 4.8W / 143 Prefill / 25 Decode tok/s / 能效 5.2 TK/J) | 用 Roofline 模型指导 FPGA AI 加速器设计：算力受限 vs 访存受限的定量计算与优化路径 | `TeLLMe v2`, `TLMM-FUSE`, `WBMU`, `Reversed Attention`, `Roofline Model`, `Ping-Pong` |
 | [2026-12-28](./daily/2026-12/2026-12-28.md) | `arXiv:2611.27323` Cruella 统一 MXFP4/BF16 点积引擎 (U55C 185.4MHz 省 23% DSP/36% LUT / HBM 流率 93% / 提速 1.87×) | 控制 FPGA IP 核的架构权衡：用户态 UIO/VFIO 驱动 vs 标准内核态字符设备驱动 | `Cruella UDPU`, `MXFP4/BF16`, `DSP48E2 Packing`, `UIO / VFIO`, `pgprot_noncached` |
 | [2026-12-26](./daily/2026-12/2026-12-26.md) | `arXiv:2511.06174` LUT-LLM 存内查表 1B+ LLM 加速 (V80 250MHz 联合 VQ + 2D-PSum / Qwen3-1.7B 提速 A100 `1.21×`、能效 `3.05×–6.60×`) | Linux 内核并发与同步原语深度对比：Spinlock、Mutex、RCU 与原子操作死锁排查 | `LUT-LLM`, `Co-VQ`, `2D-PSum`, `Spinlock irqsave`, `RCU / lockdep` |
 | [2026-12-25](./daily/2026-12/2026-12-25.md) | `arXiv:2602.20515` FAST-Prefill 长上下文动态稀疏 LLM 加速 (U280 DSP+LUT 混合阵列 / 4K-128K TTFT 2.5× / 能效 4.5× vs A5000) | Linux 中断子系统：GIC 分发、上半部与下半部（Softirq / Tasklet / Workqueue / Threaded IRQ）选型 | `Long-Context Prefill`, `Hybrid MPU`, `Liveness Cache`, `ARM GIC`, `Threaded IRQ` |

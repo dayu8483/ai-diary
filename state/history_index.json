@@ -1,9 +1,9 @@
 {
   "stats": {
-    "total_days": 7,
-    "papers_count": 7,
-    "topics_count": 7,
-    "last_updated": "2026-12-28"
+    "total_days": 8,
+    "papers_count": 8,
+    "topics_count": 8,
+    "last_updated": "2026-12-31"
   },
   "used_arxiv_ids": [
     "2612.23092",
@@ -12,7 +12,8 @@
     "2612.25365",
     "2602.20515",
     "2511.06174",
-    "2611.27323"
+    "2611.27323",
+    "2510.15926"
   ],
   "covered_topic_ids": [
     "linux-dma-cache-coherency",
@@ -21,9 +22,27 @@
     "device-tree-platform-probe",
     "interrupt-top-bottom-halves",
     "kernel-concurrency-locking",
-    "uio-vs-kernel-driver-fpga"
+    "uio-vs-kernel-driver-fpga",
+    "roofline-bandwidth-wall"
   ],
   "entries": [
+    {
+      "date": "2026-12-31",
+      "file": "daily/2026-12/2026-12-31.md",
+      "arxiv_id": "2510.15926",
+      "paper_title": "TeLLMe v2: An Efficient End-to-End Ternary LLM Prefill and Decode Accelerator with Table-Lookup Matmul on Edge FPGAs",
+      "topic_id": "roofline-bandwidth-wall",
+      "topic_title": "用 Roofline 模型指导 FPGA AI 加速器设计：算力受限 vs 访存受限的定量计算与优化路径",
+      "keywords": [
+        "TeLLMe v2",
+        "TLMM-FUSE",
+        "WBMU (URAM)",
+        "Reversed Prefill Attention",
+        "Kria KV260",
+        "Roofline Model",
+        "Ping-Pong Buffer"
+      ]
+    },
     {
       "date": "2026-12-28",
       "file": "daily/2026-12/2026-12-28.md",

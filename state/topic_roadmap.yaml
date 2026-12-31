@@ -51,7 +51,7 @@ topics:
     category: fpga_ai_engineering
     title: "用 Roofline 模型指导 FPGA AI 加速器设计：算力受限 vs 访存受限的定量计算与优化路径"
     focus: "计算强度 (Operational Intensity), DSP 峰值算力计算, Ping-Pong 双缓冲与片上 BRAM 复用"
-    status: pending
+    status: done
 
   - id: quantization-hardware-int8-w4a8
     category: fpga_ai_engineering

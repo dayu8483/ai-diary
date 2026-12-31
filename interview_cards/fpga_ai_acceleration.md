@@ -81,3 +81,25 @@
   3. **DSP48E2 双路打包与 BF16 位切片零开销复用**：`P=(A+D)*B+C` 中 `B` 喂 9b 共享激活，`A` 喂 Lane 0 5b 权重，`D` 喂 Lane 1 5b 权重左移 15 位；Lane 0 负积借位通过提前判定“非零且异号”延时对齐，由端口 **`C` 加 $2^{15}$** 在片内无气泡纠偏；`FP-FP` 模式把 9b BF16 权重尾数切成两个 5b 切片复用同一套打包 DSP（零新增 DSP）。
 
 ---
+
+
+## [2026-12-31] 端侧三值 LLM 查表与 URAM 编排加速器（`arXiv:2510.15926` - TeLLMe v2 on KV260）
+
+- **核心指标**：AMD Kria KV260（**250 MHz**，17.1 GB/s DDR 带宽，**4.8 W**）部署 **BitNet 0.73B（`W1.58-A8`）**（680M PL 端 + 49M Embedding/LM Head PS NEON `9 ms`），资源占用 **98,303 LUT (84%) / 136,721 FF (28%) / 98.5 BRAM (68%) / 60 URAM (94%) / 610 DSP (49%)**；达成 **143 tok/s Prefill / 25 tok/s Decode**（**5.2 TK/J 解码能效**，Intelligence/J 达 **0.407**），相比 Orin Nano（68.3 GB/s, 25 W）解码能效反超 **1.9×**，相比 ZCU102 LLaMAF/MEADOW 提速 **12.5×–16.7×**。
+- **面试速记 3 要点**：
+  1. **为什么 TLMM 宁可存全表（27 项）也不用对称半表（13 项）？** 当并发度高达 $T \times Q = 28 \times 16$ 路时，半表方案每路都要插入符号判别和条件取反逻辑，导致查找外围逻辑 **`LUT_LPL` 高达 25,643（总 LUT 35,200）**；用 `RAM32X1` 存全全部 $3^3=27$ 种部分和可把 `LUT_LPL` 压到 **6,329**，总 LUT 反降 **34%（23,082 LUT）**，比非查表基线省半。
+  2. **WBMU 解析法贴合 72-bit URAM 架构**：取级联 $c_{\text{URAM}}=2$（144-bit 装 `T×B_idx = 28×5 = 140b`）、按端口循环分区 $Q/2=8$（总计 **48 块 URAM**）并用三维地址翻译统一 QKV/O/Up/Down 投影；靠 **HP0/HP1/HP3 三口并跑（768-bit/cycle）** 一拍打包 5 组权重索引 + 1 个 FP16 RMSNorm 权重。
+  3. **逆序融合预填充注意力（RPA）如何兼顾省计算与 AXI 突发？** 借 Block=1 在线 Softmax 避免 $N\times N$ 得分矩阵落盘，并**预先逆序重排输入嵌入与 RoPE 索引**，让硬件全程沿用标准 **AXI 递增突发（INCR）** 从 $\mathbf{q}_N$ 逆序算到 $\mathbf{q}_1$，逐出无效下三角键值，将 128 序列延迟从 **14.3 ms 压到 7.6 ms**。
+
+---
+
+
+## [2026-12-31] Roofline 模型定量指导 FPGA AI 加速器设计（`roofline-bandwidth-wall`）
+
+- **核心公式与铁律**：$P_{\text{attained}} = \min(P_{\text{peak}}, B_{\text{eff}} \times I)$，脊点 $I_{\text{ridge}} = P_{\text{peak}} / B_{\text{eff}}$，其中 $P_{\text{peak}} = N_{\text{DSP}} \times K_{\text{pack}} \times 2 \times f_{\text{clk}}$；GEMV（Decode Batch=1）计算强度 $I \approx 2/b_w$（1–4 OP/Byte）被锁死在 **Memory-Bound 斜坡**，而分块 GEMM（Prefill）因片上复用可达数十上百 OP/Byte 撞上 **Compute-Bound 屋顶**。
+- **面试速记 3 要点**：
+  1. **看图下药铁律**：$I < I_{\text{ridge}}$（访存受限）堆 DSP 零收益，必须压位宽（W4/1.58b）、做 BRAM/URAM Tiling 复用 + 算子融合消中间写回、扩 256/512b AXI 长突发 + 多 HP 口；$I \ge I_{\text{ridge}}$（算力受限）则靠 **DSP48E2 双路打包（$K_{\text{pack}}=2$）**、闲置 LUT 卸载（TLMM/Nibble）与保 `II=1` 抬高屋顶。
+  2. **怎么保证真正在跑在 Roofline 包络线上而不是掉在半空？** 必须用 **独立 `m_axi` bundle + 长突发（`max_read_burst_length>=16`）+ Multi-Outstanding + 显式 Ping-Pong 双缓冲** 让 `load_tile` 与 `compute_tile` 在 Schedule Viewer 里完全水平重叠；同时用解析容量模型防止盲目扩 Tile 导致高扇出降频反伤 $P_{\text{peak}}$。
+  3. **实测算力远低于理论 Roofline 的三层排障法**：① **HLS 报告/Co-Sim**：查是否退化为 `II>1` 或 Ping-Pong 串行台阶；② **Vivado ILA**：抓 `ARLEN`/`RLAST` 是否退化为短突发或总线争用；③ **Linux PS 侧**：用 `ftrace`/ILA 查两核启动间隙是否卡在高频 `ioctl`/大块 Cache Flush，改用 **SG-DMA 链或硬件命令队列**消弭调度墙。
+
+---
